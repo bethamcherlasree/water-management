@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Usage and Leak Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Water Usage and Leak Management System</h1>
+        <p>Monitor Water Consumption and Detect Possible Leaks</p>
+    </header>
+
+    <div class="container">
+
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Water Usage</h3>
+                <p id="usage">0 Litres</p>
+            </div>
+
+            <div class="card">
+                <h3>Conservation Score</h3>
+                <p id="score">100</p>
+            </div>
+
+            <div class="card">
+                <h3>Leak Status</h3>
+                <p id="leak">Normal</p>
+            </div>
+
+            <div class="card threshold-card">
+                <h3>Leakage Threshold</h3>
+                <p id="threshold">400 Litres</p>
+                <small>Above 400 Litres: Possible Leak Alert</small>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Enter Water Usage Details</h2>
+
+            <form id="waterForm">
+
+                <label>Block Name</label>
+                <input type="text" id="block" placeholder="Enter Block Name" required>
+
+                <label>Water Reading (Litres)</label>
+                <input type="number" id="reading" placeholder="Enter Water Usage" min="0" required>
+
+                <label>Tank Number</label>
+                <input type="text" id="tank" placeholder="Enter Tank Number" required>
+
+                <label>Meter Number</label>
+                <input type="text" id="meter" placeholder="Enter Meter Number" required>
+
+                <label>Flow Time</label>
+                <input type="time" id="flowTime" required>
+
+                <label>7-Day Average Usage (Litres)</label>
+                <input type="number" id="avg7day" placeholder="Enter 7-Day Average" min="0" required>
+
+                <label>Continuous Flow Hours</label>
+                <input type="number" id="flowHours" placeholder="Enter Flow Hours" min="0" step="any" required>
+
+                <label>Tank Inflow (Litres)</label>
+                <input type="number" id="inflow" placeholder="Enter Inflow" min="0" required>
+
+                <label>Tank Outflow (Litres)</label>
+                <input type="number" id="outflow" placeholder="Enter Outflow" min="0" required>
+
+                <label>Last Week Usage (Litres)</label>
+                <input type="number" id="lastWeek" placeholder="Enter Last Week Usage" min="0" required>
+
+                <button type="submit">Submit Reading</button>
+
+            </form>
+        </section>
+
+        <section class="alerts-section">
+            <h2>Leak Detection Alerts</h2>
+            <ul id="alerts">
+                <li>No alerts currently.</li>
+            </ul>
+        </section>
+
+        <section class="report-section">
+            <h2>Water Usage Report</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Block</th>
+                        <th>Tank</th>
+                        <th>Meter</th>
+                        <th>Reading</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="report">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="scoreboard-section">
+            <h2>Water Conservation Scoreboard</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Block</th>
+                        <th>Saved Percentage</th>
+                    </tr>
+                </thead>
+                <tbody id="scoreboard">
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Water Usage and Leak Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
